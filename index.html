@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experimento de Rotación Mental</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <!-- Pantalla de inicio -->
+    <section id="screen-start" class="card">
+      <h1>Rotación Mental</h1>
+      <p>
+        Verás una letra o número girado en distintos ángulos. Tu tarea es indicar si está en su
+        <strong>forma normal</strong> o en <strong>espejo</strong> lo más rápido y preciso posible.
+      </p>
+      <div class="controls-guide">
+        <div><kbd>F</kbd> o botón <strong>Normal</strong></div>
+        <div><kbd>J</kbd> o botón <strong>Espejo</strong></div>
+      </div>
+      <label class="input-group">
+        <span>ID o alias del participante:</span>
+        <input type="text" id="participant-id" placeholder="Ej. P01" value="P01" />
+      </label>
+      <button id="btn-start" type="button" class="btn-primary">Comenzar práctica</button>
+    </section>
+
+    <!-- Pantalla de experimento -->
+    <section id="screen-experiment" class="card hidden">
+      <div class="top-bar">
+        <span id="phase-label">Fase de Práctica</span>
+        <span id="progress-label">Ensayo 1 / 12</span>
+      </div>
+
+      <div class="arena">
+        <div id="fixation" class="fixation">+</div>
+        <div id="stimulus" class="stimulus hidden">R</div>
+        <div id="feedback" class="feedback hidden"></div>
+      </div>
+
+      <div class="response-buttons">
+        <button id="btn-normal" type="button" class="btn-choice">
+          Normal <span class="sub-hint">(F)</span>
+        </button>
+        <button id="btn-mirror" type="button" class="btn-choice">
+          Espejo <span class="sub-hint">(J)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Pantalla final -->
+    <section id="screen-end" class="card hidden">
+      <h2>¡Experimento completado!</h2>
+      <p id="summary-text"></p>
+      <button id="btn-download" type="button" class="btn-primary">Descargar CSV</button>
+      <button id="btn-restart" type="button" class="btn-secondary">Nuevo participante</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
